@@ -1,0 +1,28 @@
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Joke</title>
+    </head>
+    <body>
+        <h1>Joke</h1>
+        <input type="text" id="jokeid" placeholder="Enter joke id">
+        <button onclick="fetchjoke()">Fetch Joke</button>
+        <div id="jokeInfo"></div>
+        <script>
+            function fetchjoke() {
+                const jokeId = document.getElementById('jokeid').value;
+                fetch(`https://v2.jokeapi.dev/joke/Dark,Spooky?&id=${jokeId}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        console.log(data);
+                        document.getElementById('jokeInfo').innerHTML = `
+                            <h2>${data.setup}</h2>
+                            <p>${data.delivery}</p>
+                        `;
+                    });
+            }
+        </script>
+    </body>
+</html>
